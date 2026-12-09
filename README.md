@@ -4,11 +4,11 @@
 
 **Architecture**
 
-[.vm File(s)] ──► VMParser (Tokenizer) ──► CodeWriter (Hack Asm Code Emitter) ──► [.asm Output]
+[.vm File(s)] -> VMParser (Tokenizer) -> CodeWriter (Hack Asm Code Emitter) -> [.asm Output]
 
-**Main.cpp** -> Handles CLI argument parsing, std::filesystem directory traversal, and bootstrap initialization.
-**VMParser.h** -> Erases comments/whitespaces, tokenizes the VM code instructions into command types. (ARITHMETIC, PUSH, POP, LABEL, GOTO, IF, FUNCTION, CALL, RETURN)
-**CodeWriter.h** -> Emits Hack Assembly instructions from parsed VM code instructions, manages stack frame generation&teardown and handles register allocation.
+* **Main.cpp** -> Handles CLI argument parsing, std::filesystem directory traversal, and bootstrap initialization.
+* **VMParser.h** -> Erases comments/whitespaces, tokenizes the VM code instructions into command types. (ARITHMETIC, PUSH, POP, LABEL, GOTO, IF, FUNCTION, CALL, RETURN)
+* **CodeWriter.h** -> Emits Hack Assembly instructions from parsed VM code instructions, manages stack frame generation&teardown and handles register allocation.
 
 /--------**Usage & Build**--------/
 
@@ -18,7 +18,7 @@
 **Prerequisites**
 * A C++17 compatible compiler (g++, clang++, or MSVC)
 
-\---**Executing the Program**---\
+/---**Executing the Program**---\
 
 **Translating a single .vm file** (**No Bootstrap**)
 
@@ -31,21 +31,21 @@
 **Verification and Stress testing**
 
 ----*Official test files*----
-StaticsTest -> Passed
-SimpleFunction -> Passed
-NestedCall -> Passed
-FibonacciElement -> Passed
-BasicLoop -> Passed
-FibonacciSeries -> Passed
-SimpleAdd -> Passed
-StackTest -> Passed
-BasicTest -> Passed
-PointerTest -> Passed
-StaticTest -> Passed
+* StaticsTest -> Passed
+* SimpleFunction -> Passed
+* NestedCall -> Passed
+* FibonacciElement -> Passed
+* BasicLoop -> Passed
+* FibonacciSeries -> Passed
+* SimpleAdd -> Passed
+* StackTest -> Passed
+* BasicTest -> Passed
+* PointerTest -> Passed
+* StaticTest -> Passed
 ----*Custom test files*----
-MultSquare -> Passed
-SumLoop -> Passed
-Ackermann -> Haven't tested yet
+* MultSquare -> Passed
+* SumLoop -> Passed
+* Ackermann -> Haven't tested yet
 
 **Acknowledgments & License**
 * This project is licensed under the **MIT License** — see the LICENSE file for details.
