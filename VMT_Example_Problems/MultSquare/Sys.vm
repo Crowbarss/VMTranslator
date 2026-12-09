@@ -1,0 +1,13 @@
+// Sys.vm -- program input (bootstrap calls Sys.init)
+function Sys.init 0
+push constant 6
+push constant 7
+call Main.mult 2
+pop static 0            // static 0 = 6 * 7 = 42   (RAM[16])
+
+push constant 5
+call Main.square 1
+pop static 1            // static 1 = 5 * 5 = 25   (RAM[17])
+
+label HALT
+goto HALT

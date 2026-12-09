@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="VMTranslator/VMTranslator.vcxproj" Id="a72ef834-370c-4481-85b9-223ce82e9c74" />
+</Solution>

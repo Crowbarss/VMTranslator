@@ -1,0 +1,31 @@
+// Main.vm -- function / call / return example
+//
+// int mult(int a, int b) {        // no multiplication, only addition
+//     int sum = 0;                // local 0 (function command makes it 0)
+//     while (b != 0) { sum += a; b--; }
+//     return sum;
+// }
+function Main.mult 1
+label LOOP
+push argument 1
+push constant 0
+eq
+if-goto END            
+push local 0
+push argument 0
+add
+pop local 0         
+push argument 1
+push constant 1
+sub
+pop argument 1         
+goto LOOP
+label END
+push local 0
+return                 
+
+function Main.square 0
+push argument 0
+push argument 0
+call Main.mult 2
+return

@@ -1,0 +1,36 @@
+// Main.vm -- int ack(int m, int n)
+function Main.ack 0
+push argument 0
+push constant 0
+eq
+if-goto M_ZERO              // m == 0 -> n+1
+push argument 1
+push constant 0
+eq
+if-goto N_ZERO              // n == 0 -> ack(m-1, 1)
+
+// return ack(m-1, ack(m, n-1))
+push argument 0
+push constant 1
+sub                         // 1. arguman: m-1 (stack'te bekler)
+push argument 0
+push argument 1
+push constant 1
+sub                         // ic cagri: ack(m, n-1)
+call Main.ack 2
+call Main.ack 2             // dis cagri: ack(m-1, <ic sonuc>)
+return
+
+label N_ZERO
+push argument 0
+push constant 1
+sub
+push constant 1
+call Main.ack 2
+return
+
+label M_ZERO
+push argument 1
+push constant 1
+add
+return

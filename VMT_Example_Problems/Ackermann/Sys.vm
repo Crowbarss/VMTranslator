@@ -1,0 +1,20 @@
+// Sys.vm -- program girisi (bootstrap bunu cagirir)
+function Sys.init 2
+push constant 2
+push constant 3
+call Main.ack 2
+pop local 0                 // a = ack(2,3)
+push constant 3
+push constant 3
+call Main.ack 2
+pop local 1                 // b = ack(3,3)
+push local 0
+pop static 0
+push local 1
+pop static 1
+push local 0
+push local 1
+add
+pop static 2                // toplam = a + b
+label HALT
+goto HALT

@@ -1,0 +1,21 @@
+push constant 0
+pop temp 1             
+push constant 5
+pop temp 0             
+
+label LOOP
+push temp 1
+push temp 0
+add
+pop temp 1        
+push temp 0
+push constant 1
+sub
+pop temp 0          
+push temp 0
+if-goto LOOP           
+
+push temp 1             
+
+label END
+goto END               
